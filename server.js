@@ -32,7 +32,7 @@ app.post('/api/send', (req, res) => {
         if (messages.length > 50) messages.shift();
 
         console.log(`[Relay] Routed encrypted message to hash: ${recipientHash.substring(0, 8)}...`);
-        return.status(200).json({ status: 'success', queuedCount: messages.length });
+        return res.status(200).json({ status: 'success', queuedCount: messages.length });
     } catch (err) {
         console.error('[Relay] Error handling /send:', err);
         return res.status(500).json({ error: 'Internal server error' });
